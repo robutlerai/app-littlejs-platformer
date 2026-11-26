@@ -1,2 +1,30 @@
-# Placeholder: APPS-OUT writes this once robutlerai/app-ci exists.
-# uses: robutlerai/app-ci/.github/workflows/release.yml@v1
+# Releases the app when a version tag is pushed (v1, v1.2.0), through Robutler's reusable release workflow pinned at
+# its released version v1 (a branch or a commit there is refused by the portal).
+#
+# Credential: GitHub's own identity token for the run (`id-token: write`); nothing is stored in this repository. The
+# portal checks the token is for the repository linked to the app (by GitHub's ids), for a release tag, for the commit
+# the tag is on, and for app-ci at a reviewed version.
+#
+# Set once, by the app's owner:
+#   1. create the app and link this repository to it, folder app/ (`robutler app create littlejs-platformer`, then
+#      `robutler app link robutlerai/app-littlejs-platformer --path app`);
+#   2. turn on "Release from this repository's tags" in the app's source settings;
+#   3. store the app's id (from `robutler app status`) as the repository VARIABLE ROBUTLER_APP_ID:
+#      gh variable set ROBUTLER_APP_ID -R robutlerai/app-littlejs-platformer --body <app id>
+# A first release, and any release that lets the app reach more, still waits for the owner's approval in the portal.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    permissions:
+      id-token: write
+      contents: read
+    uses: robutlerai/app-ci/.github/workflows/release.yml@v1
+    with:
+      app-id: ${{ vars.ROBUTLER_APP_ID }}
+      # The pilot runs on dev; production once the dev release passed.
+      environment: dev
