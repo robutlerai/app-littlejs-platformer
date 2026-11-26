@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1" />
+  <title>Platformer</title>
+  <meta name="robutler:widget" content='{"title":"Platformer","description":"A side-scrolling platformer built on the LittleJS engine: run, jump, roll, shoot and throw grenades through destructible terrain. Plays with keyboard, mouse, touch or a gamepad, and remembers your best score.","size":{"width":720,"height":480},"kind":"iframe","version":"1.0.0","author":"Frank Force (LittleJS example game)","kv":["best"],"interface":{"description":"The LittleJS platformer example game. Agents can read the score and pause or resume play.","commands":{"getState":{"description":"Read the game state.","returns":{"score":"number","deaths":"number","best":"number","paused":"boolean","engine":"string"}},"setPaused":{"description":"Pause or resume the game.","args":{"paused":"boolean"},"returns":{"paused":"boolean"}}},"events":{"best.improved":{"description":"Fires when a new best score is saved; payload has { best }."}}}}' />
+  <meta name="robutler:widget:icon" content="lucide:gamepad-2" />
+  <script src="/widgets/sdk.v2.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #e6edf3; font: 12px system-ui, -apple-system, sans-serif; }
+    .chrome { position: fixed; left: 8px; bottom: 8px; z-index: 10; display: flex; align-items: center; gap: 6px; pointer-events: none; }
+    .chip { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.55); }
+    .chip svg { width: 12px; height: 12px; }
+    .about { pointer-events: auto; background: rgba(0,0,0,.55); border: 0; border-radius: 999px; padding: 4px; color: inherit; opacity: .85; cursor: pointer; display: flex; }
+    .about:hover, .about:focus-visible { opacity: 1; background: rgba(0,0,0,.8); }
+    .credits { position: fixed; left: 8px; bottom: 34px; z-index: 10; max-width: 300px; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,.8); line-height: 1.45; display: none; }
+    .credits.on { display: block; }
+    .credits p { margin: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <div class="chrome">
+    <span class="chip" title="Best score">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span id="best">0</span>
+    </span>
+    <button class="about" id="about" type="button" aria-label="About this game" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    </button>
+  </div>
+  <div class="credits" id="credits" role="dialog" aria-label="About this game">
+    <p><b>Platformer</b>, the example game that ships with the LittleJS engine.</p>
+    <p>Game and engine by Frank Force, MIT License. LittleJS <span id="ver"></span>.</p>
+    <p>Arrows to move and climb, Up to jump, Z or left click to shoot, X or right click to roll, C or middle click to throw. R restarts.</p>
+  </div>
+  <script type="module">
+    import(new URL('./app.js?v=2', document.baseURI).href);
+  </script>
+</body>
+</html>
