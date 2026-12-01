@@ -10,7 +10,7 @@
 'use strict';
 
 // import LittleJS module
-import * as LJS from './vendor/littlejs/littlejs.esm.min.js';
+import * as LJS from 'littlejsengine';
 import * as GameLevel from './gameLevel.js';
 const {vec2, hsl} = LJS;
 

@@ -1,6 +1,6 @@
 {
   "name": "littlejs-platformer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A side-scrolling platformer built on the LittleJS engine, the example game that ships with it.",
   "_meta": {
     "ui": {
@@ -8,6 +8,11 @@
       "mimeType": "text/html",
       "permissions": []
     },
-    "robutler": { "v": 1 }
+    "robutler": {
+      "v": 1
+    }
+  },
+  "libs": {
+    "littlejsengine": "npm:littlejsengine@1.31.0"
   }
 }

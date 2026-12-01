@@ -1,20 +1,21 @@
 Platformer, a Robutler app
 
 This app packages the LittleJS game engine and its own example game, "platformer",
-both by Frank Force, under the MIT License (see LICENSE and vendor/littlejs/LICENSE).
+both by Frank Force, under the MIT License (see LICENSE).
 
 Upstream:   https://github.com/KilledByAPixel/LittleJS
 Release:    v1.31.0, tag commit 4700436051c323a892e99436cbae7b11fe879b34 (published 2026-11-20)
-Engine:     app/vendor/littlejs/littlejs.esm.min.js = dist/littlejs.esm.min.js at that tag
-            sha256 c09f93d16a0e3b44e010671b7faf2e0ce5e7fe080b55cdc76c6b05b357aeaf3d
-Notices:    app/vendor/littlejs/COPYRIGHT.txt = COPYRIGHT.txt at that tag. It also carries third-party
-            texts (Box2D and others) for parts of LittleJS that this app does not ship.
+Engine:     not shipped in this repository. The app pins the npm package littlejsengine@1.31.0
+            (npm:littlejsengine@1.31.0 in app/widget.json, registry integrity
+            sha512-HjfzB5s868zh2P2nb4K52HdJz3bgsIcKf1TjG/nTtatswVX0L1gGjwyGc5K5RrURyEmX93KPFCFewrJz0Z2b9w==),
+            served by Robutler as a library with the package's own LICENSE and COPYRIGHT.txt.
 Game files: app/game.js, gameCharacter.js, gameEffects.js, gameLevel.js, gameObjects.js, gamePlayer.js,
             gameLevelData.json, tiles.png, tilesLevel.png = examples/platformer/ at that tag.
 
 Changes made to the upstream files, and nothing else:
   1. In each game*.js, the import '../../dist/littlejs.esm.js' reads
-     './vendor/littlejs/littlejs.esm.min.js' (the game files sit at the root of app/, the served tree, and the engine under app/vendor/).
+     'littlejsengine' (the pinned library's name; Robutler maps it to the package's "production" export,
+     dist/littlejs.esm.min.js; the game files sit at the root of app/, the served tree).
   2. The example's index.html is replaced by this app's index.html, which loads the platform SDK and
      app.js. The example's favicon link and its data/ folder (Tiled source files, not used at runtime)
      are not included.

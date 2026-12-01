@@ -9,16 +9,15 @@ const fail = [];
 const read = (p) => fs.readFileSync(p, 'utf8');
 const must = (cond, msg) => { if (!cond) fail.push(msg); };
 
-const ENGINE = 'app/vendor/littlejs/littlejs.esm.min.js';
-const notice = read('NOTICE');
-const pinned = (notice.match(/sha256 ([0-9a-f]{64})/) || [])[1];
-const actual = crypto.createHash('sha256').update(fs.readFileSync(ENGINE)).digest('hex');
-must(pinned === actual, `${ENGINE} sha256 ${actual} does not match NOTICE (${pinned})`);
-for (const f of ['LICENSE', 'NOTICE', 'app/vendor/littlejs/LICENSE', 'app/vendor/littlejs/COPYRIGHT.txt', 'robutler.json'])
-  must(fs.existsSync(f), `missing ${f}`);
-must(/Frank Force/.test(read('LICENSE')) && /MIT/.test(read('app/vendor/littlejs/LICENSE')), 'licence text lost');
+// The engine is the pinned library npm:littlejsengine@1.31.0, never a copy in the served tree.
+const PIN = 'npm:littlejsengine@1.31.0';
+must(!fs.existsSync('app/vendor'), 'app/vendor/ is back: the engine comes from the library pin');
+for (const f of ['LICENSE', 'NOTICE', 'robutler.json']) must(fs.existsSync(f), `missing ${f}`);
+must(/Frank Force/.test(read('LICENSE')) && /MIT/.test(read('LICENSE')), 'licence text lost');
+must(read('NOTICE').includes('littlejsengine@1.31.0'), 'NOTICE does not name the pinned engine release');
 
-JSON.parse(read('app/widget.json'));
+const manifest = JSON.parse(read('app/widget.json'));
+must(manifest.libs && manifest.libs.littlejsengine === PIN, `app/widget.json must pin libs.littlejsengine = ${PIN}`);
 JSON.parse(read('app/gameLevelData.json'));
 const rj = JSON.parse(read('robutler.json'));
 must(rj.sourcePath === 'app' && rj.build === null, 'robutler.json must name sourcePath app and no build');
@@ -34,6 +33,11 @@ must(/app\.js\?v=\d+/.test(html), 'entry pin app.js?v=N missing');
 
 for (const f of fs.readdirSync('app').filter((f) => /^game.*\.js$/.test(f)).map((f) => 'app/' + f))
   must(!/\.\.\/\.\.\/dist\//.test(read(f)), `${f} still imports the upstream dist path`);
+for (const f of ['app/app.js', ...fs.readdirSync('app').filter((f) => /^game.*\.js$/.test(f)).map((f) => 'app/' + f)]) {
+  const src = read(f);
+  must(!/vendor\//.test(src), `${f} imports a vendored copy`);
+  if (/import \* as LJS/.test(src)) must(/from 'littlejsengine'/.test(src), `${f} must import the engine by its pinned name, 'littlejsengine'`);
+}
 
 // User-facing copy: index.html text and README. No "widget" outside code identifiers, no em-dash, no emoji.
 const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')

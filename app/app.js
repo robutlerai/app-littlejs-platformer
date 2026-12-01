@@ -18,7 +18,7 @@
  * best score simply lives for the session.
  */
 
-import * as LJS from './vendor/littlejs/littlejs.esm.min.js';
+import * as LJS from 'littlejsengine';
 import * as Game from './game.js';
 
 const BEST_KEY = 'best';

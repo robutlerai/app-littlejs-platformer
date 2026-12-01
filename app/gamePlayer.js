@@ -10,7 +10,7 @@
 'use strict';
 
 // import LittleJS module
-import * as LJS from './vendor/littlejs/littlejs.esm.min.js';
+import * as LJS from 'littlejsengine';
 import * as GameCharacter from './gameCharacter.js';
 import * as Game from './game.js';
 
