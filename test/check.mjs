@@ -17,7 +17,11 @@ must(/Frank Force/.test(read('LICENSE')) && /MIT/.test(read('LICENSE')), 'licenc
 must(read('NOTICE').includes('littlejsengine@1.31.0'), 'NOTICE does not name the pinned engine release');
 
 const manifest = JSON.parse(read('app/widget.json'));
-must(manifest.libs && manifest.libs.littlejsengine === PIN, `app/widget.json must pin libs.littlejsengine = ${PIN}`);
+// A release from a tag needs the pin frozen to the 64 character release root the environment serves ("#<root>");
+// a draft pushed with the CLI takes the plain form.
+const pin = manifest.libs && manifest.libs.littlejsengine;
+must(typeof pin === 'string' && (pin === PIN || new RegExp(`^${PIN.replace(/[.@]/g, '\\$&')}#[0-9a-f]{64}$`).test(pin)),
+  `app/widget.json must pin libs.littlejsengine = ${PIN}, optionally frozen as ${PIN}#<64 hex root>`);
 JSON.parse(read('app/gameLevelData.json'));
 const rj = JSON.parse(read('robutler.json'));
 must(rj.sourcePath === 'app' && rj.build === null, 'robutler.json must name sourcePath app and no build');
