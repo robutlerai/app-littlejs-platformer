@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1" />
-  <title>Platformer</title>
-  <meta name="robutler:widget" content='{"title":"Platformer","description":"A side-scrolling platformer built on the LittleJS engine: run, jump, roll, shoot and throw grenades through destructible terrain. Plays with keyboard, mouse, touch or a gamepad, and remembers your best score.","size":{"width":720,"height":480},"kind":"iframe","version":"1.0.0","author":"Frank Force (LittleJS example game)","kv":["best"],"interface":{"description":"The LittleJS platformer example game. Agents can read the score and pause or resume play.","commands":{"getState":{"description":"Read the game state.","returns":{"score":"number","deaths":"number","best":"number","paused":"boolean","engine":"string"}},"setPaused":{"description":"Pause or resume the game.","args":{"paused":"boolean"},"returns":{"paused":"boolean"}}},"events":{"best.improved":{"description":"Fires when a new best score is saved; payload has { best }."}}}}' />
+  <title>LilPlatformer</title>
+  <meta name="robutler:widget" content='{"title":"LilPlatformer","description":"A side-scrolling platformer built on the LittleJS engine: run, jump, roll, shoot and throw grenades through destructible terrain. Plays with keyboard, mouse, touch or a gamepad, and remembers your best score.","size":{"width":720,"height":480},"kind":"iframe","version":"1.0.0","author":"Frank Force (LittleJS example game)","kv":["best"],"interface":{"description":"The LittleJS platformer example game. Agents can read the score and pause or resume play.","commands":{"getState":{"description":"Read the game state.","returns":{"score":"number","deaths":"number","best":"number","paused":"boolean","engine":"string"}},"setPaused":{"description":"Pause or resume the game.","args":{"paused":"boolean"},"returns":{"paused":"boolean"}}},"events":{"best.improved":{"description":"Fires when a new best score is saved; payload has { best }."}}}}' />
   <meta name="robutler:widget:icon" content="lucide:gamepad-2" />
   <script src="/widgets/sdk.v2.js"></script>
   <style>
@@ -30,7 +30,7 @@
     </button>
   </div>
   <div class="credits" id="credits" role="dialog" aria-label="About this game">
-    <p><b>Platformer</b>, the example game that ships with the LittleJS engine.</p>
+    <p><b>LilPlatformer</b>, built on the platformer example game that ships with the LittleJS engine.</p>
     <p>Game and engine by Frank Force, MIT License. LittleJS <span id="ver"></span>.</p>
     <p>Arrows to move and climb, Up to jump, Z or left click to shoot, X or right click to roll, C or middle click to throw. R restarts.</p>
   </div>
